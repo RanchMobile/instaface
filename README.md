@@ -1,15 +1,25 @@
-# IG & FB Media Saver (Edge extension)
+# IG & FB Media Saver (Chrome & Edge extension)
 
 Pick and download the photos and videos from Instagram **stories, highlights, feed posts, carousels and reels**, and from Facebook **posts, albums, photos, videos, reels and stories** — at the highest resolution each site serves.
 
 ## Install (unpacked)
 
+Works in **Google Chrome 111+**, **Microsoft Edge 111+** and other Chromium browsers (Brave, Opera, Vivaldi).
+
+**Chrome**
+1. Open `chrome://extensions`.
+2. Turn on **Developer mode** (top-right).
+3. Click **Load unpacked** and choose this folder.
+4. Optional: click the puzzle-piece icon in the toolbar and pin **IG & FB Media Saver**.
+5. Reload any Instagram or Facebook tabs that were already open.
+
+**Edge**
 1. Open `edge://extensions`.
 2. Turn on **Developer mode** (left sidebar / bottom-left).
 3. Click **Load unpacked** and choose this folder.
 4. Reload any Instagram or Facebook tabs that were already open.
 
-No build step: it's plain JavaScript (Manifest V3).
+No build step: it's plain JavaScript (Manifest V3). Downloads go to the browser's normal Downloads folder.
 
 ## Use it
 
@@ -63,8 +73,12 @@ Instagram changes its markup often. All DOM selectors and URL patterns are in **
 ## Tests
 
 ```
-node --test tests/parser.test.js tests/facebook.test.js
+npm test                 # parser/store/filename unit tests (Node 18+)
+npm install && npx playwright-core install chromium
+npm run test:chrome      # loads the extension in real Chromium and clicks through it
 ```
+
+`test:chrome` serves fake instagram.com / facebook.com pages, then checks that the service worker starts, the page hook and buttons appear, the popup opens, and the right files are requested for download. Set `CHROME_PATH` to test a specific Chrome binary.
 
 `facebook.test.js` covers the Facebook parser (albums, HD/SD videos, stories), the store merging, URL detection and Facebook file names. `parser.test.js` covers the response parser (REST, web GraphQL, legacy GraphQL, carousels, stories, highlights), the store, shortcode decoding, URL detection, and filename/host rules.
 

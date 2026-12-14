@@ -3,6 +3,7 @@
   "name": "IG & FB Media Saver",
   "version": "1.1.0",
   "description": "Pick and download images and videos from Instagram (stories, highlights, posts, reels) and Facebook (posts, photos, videos, reels, stories).",
+  "minimum_chrome_version": "111",
   "permissions": [
     "downloads",
     "storage",
