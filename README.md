@@ -2,22 +2,32 @@
 
 Pick and download the photos and videos from Instagram **stories, highlights, feed posts, carousels and reels**, and from Facebook **posts, albums, photos, videos, reels and stories** — at the highest resolution each site serves.
 
+## Download
+
+**Latest release: [v1.1.0](https://github.com/RanchMobile/instaface/releases/tag/v1.1.0)** — download **`instaface-1.1.0.zip`** from the release's *Assets*, or always get the newest from [Releases](https://github.com/RanchMobile/instaface/releases/latest).
+
+Unzip it into a folder you'll keep (the browser loads the extension from that folder; deleting it removes the extension). Dragging the zip itself onto the extensions page won't work.
+
+Prefer the source? `git clone https://github.com/RanchMobile/instaface.git` and load the cloned folder instead.
+
 ## Install (unpacked)
 
-Works in **Google Chrome 111+**, **Microsoft Edge 111+** and other Chromium browsers (Brave, Opera, Vivaldi).
+Works in **Google Chrome 111+**, **Microsoft Edge 111+** and other Chromium browsers (Brave, Opera, Vivaldi). The browser may warn about "developer mode extensions" at startup; that's normal for extensions installed this way.
 
 **Chrome**
 1. Open `chrome://extensions`.
 2. Turn on **Developer mode** (top-right).
-3. Click **Load unpacked** and choose this folder.
+3. Click **Load unpacked** and choose the unzipped (or cloned) folder.
 4. Optional: click the puzzle-piece icon in the toolbar and pin **IG & FB Media Saver**.
 5. Reload any Instagram or Facebook tabs that were already open.
 
 **Edge**
 1. Open `edge://extensions`.
 2. Turn on **Developer mode** (left sidebar / bottom-left).
-3. Click **Load unpacked** and choose this folder.
+3. Click **Load unpacked** and choose the unzipped (or cloned) folder.
 4. Reload any Instagram or Facebook tabs that were already open.
+
+**Updating:** download the new zip, unzip it over the same folder, then click the reload ↻ button on the extension's card in `chrome://extensions` / `edge://extensions`.
 
 No build step: it's plain JavaScript (Manifest V3). Downloads go to the browser's normal Downloads folder.
 
@@ -85,3 +95,16 @@ npm run test:chrome      # loads the extension in real Chromium and clicks throu
 ## Please be respectful
 
 This is for saving content for personal use. Respect creators' rights and Instagram's and Facebook's terms; don't redistribute other people's media without permission.
+
+## Releases
+
+| Version | Date | Notes |
+|---|---|---|
+| [1.1.0](https://github.com/RanchMobile/instaface/releases/tag/v1.1.0) | 2026-12-14 | Facebook support (posts, albums, photos, videos, reels, stories); separate Facebook download folder; verified in Chrome/Chromium. |
+| 1.0.0 | — | Instagram stories, highlights, posts, carousels and reels. |
+
+To publish a new release: bump `version` in `manifest.json` and `package.json`, then
+```
+zip -qr -X instaface-<version>.zip manifest.json README.md icons popup src
+gh release create v<version> instaface-<version>.zip --title "IG & FB Media Saver <version>" --notes "…"
+```
