@@ -1,0 +1,217 @@
+/* All rules are prefixed with igdl- so they never touch Instagram's or Facebook's own styles. */
+
+.igdl-bar {
+  display: flex;
+  gap: 6px;
+  z-index: 2147483000;
+  font: 600 13px/1.2 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.igdl-bar[hidden] { display: none !important; }
+
+.igdl-bar--inline {
+  position: absolute;
+  top: 64px;
+  left: 12px;
+  opacity: 0.8;
+  transition: opacity 0.15s;
+}
+.igdl-bar--inline:hover,
+.igdl-bar--inline:focus-within { opacity: 1; }
+
+.igdl-bar--hover {
+  position: fixed;
+  top: 0;
+  left: 0;
+  opacity: 0.9;
+}
+.igdl-bar--hover:hover,
+.igdl-bar--hover:focus-within { opacity: 1; }
+
+.igdl-bar--floating {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.igdl-bar__btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.78);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  transition: background 0.15s, transform 0.1s;
+}
+.igdl-bar__btn:hover { background: #d6249f; }
+.igdl-bar__btn:active { transform: scale(0.94); }
+.igdl-bar__btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.igdl-bar--busy .igdl-bar__btn { opacity: 0.5; cursor: progress; }
+
+/* ---------- toast */
+.igdl-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 32px;
+  transform: translate(-50%, 20px);
+  max-width: min(90vw, 420px);
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #262626;
+  color: #fff;
+  font: 500 14px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 2147483647;
+}
+.igdl-toast--show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- picker modal */
+.igdl-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.65);
+  font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #111;
+}
+.igdl-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(720px, 100%);
+  max-height: min(86vh, 760px);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+}
+.igdl-modal__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid #eee;
+}
+.igdl-modal__title { font-weight: 700; font-size: 16px; }
+.igdl-modal__sub, .igdl-muted { color: #737373; font-size: 13px; }
+.igdl-modal__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+}
+.igdl-chip, .igdl-icon-btn, .igdl-btn {
+  all: unset;
+  box-sizing: border-box;
+  cursor: pointer;
+  font: inherit;
+}
+.igdl-chip {
+  padding: 4px 12px;
+  border: 1px solid #dbdbdb;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.igdl-chip:hover { background: #f2f2f2; }
+.igdl-icon-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  text-align: center;
+  font-size: 24px;
+  line-height: 30px;
+  color: #444;
+}
+.igdl-icon-btn:hover { background: #f2f2f2; }
+.igdl-chip:focus-visible, .igdl-icon-btn:focus-visible, .igdl-btn:focus-visible { outline: 2px solid #0095f6; outline-offset: 2px; }
+
+.igdl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+  padding: 4px 16px 16px;
+  overflow-y: auto;
+}
+.igdl-tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #efefef;
+  cursor: pointer;
+  outline: 3px solid transparent;
+  outline-offset: -3px;
+}
+.igdl-tile:has(input:checked) { outline-color: #0095f6; }
+.igdl-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.igdl-tile input {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #0095f6;
+  z-index: 1;
+}
+.igdl-tile__num, .igdl-tile__badge {
+  position: absolute;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.65);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+}
+.igdl-tile__num { top: 8px; right: 8px; }
+.igdl-tile__badge { bottom: 8px; left: 8px; }
+
+.igdl-modal__foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px 16px;
+  border-top: 1px solid #eee;
+}
+.igdl-btn--primary {
+  padding: 9px 18px;
+  border-radius: 8px;
+  background: #0095f6;
+  color: #fff;
+  font-weight: 600;
+}
+.igdl-btn--primary:hover { background: #1877f2; }
+.igdl-btn--primary[disabled] { opacity: 0.45; cursor: default; }
+
+@media (prefers-color-scheme: dark) {
+  .igdl-backdrop { color: #f5f5f5; }
+  .igdl-modal { background: #262626; }
+  .igdl-modal__head, .igdl-modal__foot { border-color: #363636; }
+  .igdl-chip { border-color: #4a4a4a; }
+  .igdl-chip:hover, .igdl-icon-btn:hover { background: #363636; }
+  .igdl-icon-btn { color: #ddd; }
+  .igdl-tile { background: #363636; }
+  .igdl-modal__sub, .igdl-muted { color: #a8a8a8; }
+}
+
+@media (max-width: 520px) {
+  .igdl-grid { grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); }
+}

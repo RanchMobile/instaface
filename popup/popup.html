@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Media Saver</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="head">
+    <div>
+      <h1 id="title">Media Saver</h1>
+      <p id="subtitle" class="muted"></p>
+    </div>
+    <button id="reload" class="icon-btn" type="button" title="Refresh list" aria-label="Refresh list">⟳</button>
+  </header>
+
+  <div class="toolbar" id="toolbar" hidden>
+    <div class="seg" role="radiogroup" aria-label="Show">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="image" aria-pressed="false">Photos</button>
+      <button type="button" data-filter="video" aria-pressed="false">Videos</button>
+    </div>
+    <div class="links">
+      <button type="button" class="link" id="selAll">Select all</button>
+      <button type="button" class="link" id="selNone">None</button>
+    </div>
+  </div>
+
+  <button type="button" id="loadStories" class="secondary" hidden>Load all stories from this user</button>
+
+  <main id="content" aria-live="polite">
+    <p class="state muted">Loading…</p>
+  </main>
+
+  <footer class="foot">
+    <button type="button" id="download" class="primary" disabled>Download selected (0)</button>
+    <details class="settings">
+      <summary>Settings</summary>
+      <label>Instagram folder inside Downloads
+        <input id="folder" type="text" spellcheck="false" placeholder="Instagram">
+      </label>
+      <label>Facebook folder inside Downloads
+        <input id="fbFolder" type="text" spellcheck="false" placeholder="Facebook">
+      </label>
+      <label class="check"><input id="saveAs" type="checkbox"> Ask where to save (single files only)</label>
+    </details>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

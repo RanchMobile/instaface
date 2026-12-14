@@ -1,0 +1,85 @@
+{
+  "manifest_version": 3,
+  "name": "IG & FB Media Saver",
+  "version": "1.1.0",
+  "description": "Pick and download images and videos from Instagram (stories, highlights, posts, reels) and Facebook (posts, photos, videos, reels, stories).",
+  "permissions": [
+    "downloads",
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.instagram.com/*",
+    "https://www.facebook.com/*",
+    "https://web.facebook.com/*",
+    "https://*.cdninstagram.com/*",
+    "https://*.fbcdn.net/*"
+  ],
+  "background": {
+    "service_worker": "src/background/sw.js"
+  },
+  "action": {
+    "default_title": "IG & FB Media Saver",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.instagram.com/*",
+        "https://www.facebook.com/*",
+        "https://web.facebook.com/*"
+      ],
+      "js": [
+        "src/page/hook.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": [
+        "https://www.instagram.com/*"
+      ],
+      "js": [
+        "src/lib/selectors.js",
+        "src/lib/parser.js",
+        "src/content/store.js",
+        "src/lib/api.js",
+        "src/content/bridge.js",
+        "src/content/overlay.js",
+        "src/content/main.js"
+      ],
+      "css": [
+        "src/content/overlay.css"
+      ],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.facebook.com/*",
+        "https://web.facebook.com/*"
+      ],
+      "js": [
+        "src/lib/fbselectors.js",
+        "src/lib/fbparser.js",
+        "src/content/store.js",
+        "src/content/bridge.js",
+        "src/content/overlay.js",
+        "src/content/fbmain.js"
+      ],
+      "css": [
+        "src/content/overlay.css"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}

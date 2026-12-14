@@ -1,0 +1,195 @@
+:root {
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #737373;
+  --line: #e6e6e6;
+  --tile: #efefef;
+  --accent: #0095f6;
+  --accent-hover: #1877f2;
+  --chip: #f2f2f2;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1c1c1c;
+    --fg: #f5f5f5;
+    --muted: #a8a8a8;
+    --line: #333333;
+    --tile: #2e2e2e;
+    --chip: #2e2e2e;
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; }
+body {
+  width: 380px;
+  max-height: 580px;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.muted { color: var(--muted); }
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px 8px;
+}
+h1 { margin: 0; font-size: 15px; font-weight: 700; }
+#subtitle { margin: 2px 0 0; font-size: 12px; }
+.icon-btn {
+  border: 0;
+  background: transparent;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+}
+.icon-btn:hover { background: var(--chip); }
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px 8px;
+}
+.seg { display: inline-flex; background: var(--chip); border-radius: 8px; padding: 2px; }
+.seg button {
+  border: 0;
+  background: transparent;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.seg button[aria-pressed="true"] { background: var(--bg); box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+.links { display: flex; gap: 10px; }
+.link {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.secondary {
+  margin: 0 14px 8px;
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.secondary:hover { background: var(--chip); }
+
+main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 14px 10px;
+  min-height: 120px;
+}
+.state { padding: 24px 4px; text-align: center; }
+.group + .group { margin-top: 12px; }
+.group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 4px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.group-head span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--tile);
+  cursor: pointer;
+  outline: 3px solid transparent;
+  outline-offset: -3px;
+}
+.tile:has(input:checked) { outline-color: var(--accent); }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile .ph {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: var(--muted);
+}
+.tile input {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--accent);
+  z-index: 1;
+}
+.badge, .num {
+  position: absolute;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(0,0,0,.65);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+}
+.badge { bottom: 6px; left: 6px; }
+.num { top: 6px; right: 6px; }
+
+.foot {
+  border-top: 1px solid var(--line);
+  padding: 10px 14px 12px;
+}
+.primary {
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+.primary:hover:not([disabled]) { background: var(--accent-hover); }
+.primary[disabled] { opacity: .45; cursor: default; }
+.settings { margin-top: 8px; font-size: 12px; }
+.settings summary { cursor: pointer; color: var(--muted); }
+.settings label { display: block; margin-top: 8px; }
+.settings input[type="text"] {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+.settings .check { display: flex; align-items: center; gap: 6px; }

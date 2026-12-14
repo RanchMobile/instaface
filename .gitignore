@@ -1,0 +1,19 @@
+# Secrets and local config — never commit
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.crx
+secrets.*
+credentials*.json
+.claude/settings.local.json
+
+# OS / editor / build noise
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.zip
